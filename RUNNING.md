@@ -100,3 +100,50 @@ If the port is busy:
 If login behaves unexpectedly:
 
 - Clear localStorage for the site and reload.
+
+## 10. Git Workflow (Daily Use)
+
+Use these commands from the project root.
+
+### Check current status
+
+```bash
+git status
+```
+
+### Pull latest changes
+
+```bash
+git pull origin main
+```
+
+### Create a feature branch (recommended)
+
+```bash
+git checkout -b feature/your-change-name
+```
+
+### Stage and commit your work
+
+```bash
+git add .
+git commit -m "Describe your change"
+```
+
+### Push your branch
+
+```bash
+git push -u origin feature/your-change-name
+```
+
+### Push directly to main (if you are working solo)
+
+```bash
+git push origin main
+```
+
+### View commit history
+
+```bash
+git log --oneline --graph --decorate -n 15
+```
