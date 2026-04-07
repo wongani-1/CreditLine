@@ -28,23 +28,14 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f8f8fa] to-[#eeeff2]">
+    <div className="min-h-screen bg-[#f8f8fa]">
       <div className="grid min-h-screen grid-cols-1 lg:h-screen lg:grid-cols-2 lg:overflow-hidden">
-        <div className="relative hidden overflow-hidden bg-brand-bg lg:block lg:h-full">
+        <div className="relative hidden overflow-hidden bg-brand-bg lg:block lg:h-full lg:w-full">
           <img
             src="/assets/login%20lady.jpeg"
             alt="Customer using Credit Line"
             className="h-full w-full object-cover lg:object-[30%_center]"
           />
-
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to right, rgba(123,28,58,0.85), rgba(123,28,58,0.4), rgba(0,0,0,0.7))',
-            }}
-          />
-          <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-r from-transparent to-[#f1f2f5]/95 backdrop-blur-[2px]" />
 
           <Motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -75,13 +66,13 @@ function LoginPage() {
           </Motion.div>
         </div>
 
-        <div className="flex items-center justify-center bg-gradient-to-br from-[#f8f8fa] to-[#eeeff2] p-4 sm:p-8 lg:p-10">
+        <div className="flex items-center justify-center bg-[#f8f8fa] p-4 sm:p-8 lg:h-full lg:w-full lg:p-10">
           <Motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="w-full max-w-md rounded-2xl border border-brand-border/60 bg-white p-8 shadow-[0_20px_50px_rgba(0,0,0,0.15)]"
+            className="w-full max-w-md rounded-2xl border border-brand-border/60 bg-white p-8 shadow-[0_20px_50px_rgba(0,0,0,0.15)] lg:max-w-lg"
           >
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-primary/80">CreditLine</p>
             <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-brand-primary">Welcome back</h1>
@@ -148,7 +139,7 @@ function LoginPage() {
               type="submit"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
-              className="mt-6 w-full rounded-[10px] bg-gradient-to-r from-[#7B1C3A] to-[#a8324f] px-4 py-2.5 font-semibold text-white shadow-[0_8px_20px_rgba(123,28,58,0.3)] transition"
+              className="mt-6 w-full rounded-[10px] bg-[#7B1C3A] px-4 py-2.5 font-semibold text-white shadow-[0_8px_20px_rgba(123,28,58,0.3)] transition"
             >
               Login
             </Motion.button>

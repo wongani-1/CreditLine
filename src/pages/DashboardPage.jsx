@@ -136,13 +136,14 @@ function DashboardPage() {
             ))}
           </Motion.div>
 
-          <div className="grid gap-5 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <TrendChart
               title="Devices Sold Trend"
               subtitle="Daily approved sales volume"
               data={salesTrend}
               strokeClass="stroke-brand-primary"
-              fillClass="fill-brand-primary/10"
+              gradientFrom="#7B1C3A"
+              gradientTo="#7B1C3A"
               formatValue={formatDevicesValue}
             />
             <TrendChart
@@ -150,7 +151,8 @@ function DashboardPage() {
               subtitle="Daily payout in MKW thousands"
               data={repaymentTrend}
               strokeClass="stroke-sky-600"
-              fillClass="fill-sky-200/40"
+              gradientFrom="#0284c7"
+              gradientTo="#22d3ee"
               formatValue={formatRepaymentValue}
             />
           </div>
