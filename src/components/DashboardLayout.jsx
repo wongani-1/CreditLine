@@ -23,7 +23,9 @@ function DashboardLayout({ outlet, setOutlet, outletOptions }) {
   const location = useLocation()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [isNotificationOpen, setIsNotificationOpen] = useState(false)
+  const [notificationOpenPath, setNotificationOpenPath] = useState('')
   const [unreadCount, setUnreadCount] = useState(() => unreadNotificationCount(loadNotifications()))
+  const [currentTimeMs, setCurrentTimeMs] = useState(null)
   const bellContainerRef = useRef(null)
 
   const pageTitle = useMemo(() => {
@@ -49,11 +51,17 @@ function DashboardLayout({ outlet, setOutlet, outletOptions }) {
     return titleByPath[location.pathname] || 'Dashboard'
   }, [location.pathname, location.search])
 
-  const notificationPreview = useMemo(() => {
-    return loadNotifications()
-      .filter((notification) => notification.unread !== false)
-      .slice(0, 4)
-  }, [unreadCount])
+  const notificationPreview = loadNotifications()
+    .filter((notification) => notification.unread !== false)
+    .slice(0, 4)
+
+  useEffect(() => {
+    const tick = () => setCurrentTimeMs(Date.now())
+    tick()
+    const timer = window.setInterval(tick, 60000)
+
+    return () => window.clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     const syncUnreadCount = (notifications) => {
@@ -86,15 +94,12 @@ function DashboardLayout({ outlet, setOutlet, outletOptions }) {
     }
   }, [])
 
-  useEffect(() => {
-    setIsNotificationOpen(false)
-  }, [location.pathname])
-
   const formatRelativeTime = (value) => {
     const timestamp = new Date(value).getTime()
     if (Number.isNaN(timestamp)) return 'Just now'
+    if (currentTimeMs === null) return 'Just now'
 
-    const minutes = Math.max(1, Math.round((Date.now() - timestamp) / 60000))
+    const minutes = Math.max(1, Math.round((currentTimeMs - timestamp) / 60000))
     if (minutes < 60) return `${minutes}m ago`
     const hours = Math.round(minutes / 60)
     if (hours < 24) return `${hours}h ago`
@@ -131,7 +136,13 @@ function DashboardLayout({ outlet, setOutlet, outletOptions }) {
                 <button
                   type="button"
                   aria-label="Notifications"
-                  onClick={() => setIsNotificationOpen((current) => !current)}
+                  onClick={() => {
+                    setIsNotificationOpen((current) => {
+                      const next = !current
+                      if (next) setNotificationOpenPath(location.pathname)
+                      return next
+                    })
+                  }}
                   className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-border bg-white text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
                 >
                   <FiBell size={18} />
@@ -142,8 +153,8 @@ function DashboardLayout({ outlet, setOutlet, outletOptions }) {
                   ) : null}
                 </button>
 
-                {isNotificationOpen ? (
-                  <div className="absolute right-0 top-12 z-40 w-[calc(100vw-1rem)] max-w-[340px] rounded-2xl border border-brand-border bg-white p-3 shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:w-[340px]">
+                {isNotificationOpen && notificationOpenPath === location.pathname ? (
+                  <div className="fixed left-1/2 top-36 z-50 w-[90vw] max-w-[calc(100vw-1rem)] -translate-x-1/2 rounded-2xl border border-brand-border bg-white p-3 shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:absolute sm:left-auto sm:right-0 sm:top-12 sm:w-[22rem] sm:max-w-sm sm:translate-x-0">
                     <div className="flex items-center justify-between px-1 pb-3">
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-primary/70">Notifications</p>

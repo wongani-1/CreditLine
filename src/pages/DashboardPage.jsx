@@ -64,7 +64,6 @@ function DashboardPage() {
   const formatRepaymentValue = (value) => formatMkw(Math.round(value * 1000))
 
   const selectedMetric = searchParams.get('metric') || ''
-  const selectedSection = searchParams.get('section') || ''
   const missedPaymentsToday = 3
   const atRiskToday = recentTransactions.filter((transaction) => transaction.status === 'Pending' || transaction.status === 'Rejected').length
 
@@ -91,7 +90,6 @@ function DashboardPage() {
     : statCards
 
   const cardsToShow = focusedCards.length ? focusedCards : statCards
-  const showAnalyticsState = selectedSection === 'analytics' || !!selectedMetric
 
   const containerVariants = {
     hidden: {},
@@ -121,18 +119,6 @@ function DashboardPage() {
           transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
           className="space-y-6"
         >
-          <div className="rounded-xl border border-brand-border bg-white/85 p-4 shadow-soft backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
-              {showAnalyticsState ? 'Analytics Focus' : 'Overview'}
-            </p>
-            <h2 className="mt-1 text-lg font-semibold text-slate-900">Performance Snapshot</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              {showAnalyticsState
-                ? 'Showing selected analytics from the sidebar.'
-                : 'Today numbers first, monthly numbers for context.'}
-            </p>
-          </div>
-
           <Motion.div
             variants={containerVariants}
             initial="hidden"

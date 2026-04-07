@@ -239,7 +239,9 @@ function MobileNav({ isOpen, onClose }) {
                 </button>
               </div>
             </div>
-            <p className="mt-2 text-right text-xs uppercase tracking-[0.1em] text-slate-400">Signed in as</p>
+            <p className="mt-2 text-right text-xs uppercase tracking-[0.1em] text-slate-400">
+              Signed in as {getUserDisplayName(currentUser)}
+            </p>
           </div>
         </aside>
       </div>
